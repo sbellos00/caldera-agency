@@ -13,6 +13,7 @@ import 'lenis/dist/lenis.css'
 gsap.registerPlugin(ScrollTrigger)
 import VerticalCutReveal from '@/components/fancy/text/VerticalCutReveal'
 import Menu from '@/components/Menu'
+import Preloader, { PRELOADER_HOLD_MS } from '@/components/Preloader'
 import Footer from '@/components/Footer'
 import { caseStudies } from '@/lib/work'
 import { homeFaqs } from '@/lib/site'
@@ -20,50 +21,6 @@ import { homeTestimonials } from '@/lib/homeTestimonials'
 
 const CrowdCanvasSpotlight = dynamic(() => import('@/components/CrowdCanvasSpotlight'), { ssr: false })
 
-/* ─── Preloader (Nitro stair-wipe) ─── */
-function Preloader() {
-  const text = 'caldera.agency'
-  const words = text.split(' ')
-  return (
-    <motion.div className="fixed inset-0 z-[200]">
-      <div className="absolute z-10 flex h-full w-full items-center justify-center px-6 text-center">
-        <motion.h1
-          className="caldera-logo text-5xl sm:text-6xl md:text-7xl font-medium tracking-tight text-white"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1, transition: { duration: 4 } }}
-          exit={{ opacity: 0, transition: { duration: 0.6 } }}
-        >
-          {words.map((word, i) => (
-            <motion.span
-              key={i}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 1, delay: 0.2 * i }}
-              className="mr-2 inline-block md:mr-3"
-            >{word}</motion.span>
-          ))}
-        </motion.h1>
-      </div>
-      {/* Top stairs */}
-      <motion.div className="pointer-events-none fixed left-0 top-0 z-[2] flex h-[50vh]">
-        {[...Array(10)].map((_, i) => (
-          <motion.div key={i} initial={{ height: '100%' }} animate={{ height: '100%' }}
-            exit={{ height: 0 }} transition={{ duration: 0.5, delay: 0.4 + 0.05 * i, ease: [0.455, 0.03, 0.515, 0.955] }}
-            className="h-full w-[10vw]" style={{ backgroundColor: 'var(--primary-blue)' }} />
-        ))}
-      </motion.div>
-      {/* Bottom stairs */}
-      <motion.div className="pointer-events-none fixed bottom-0 left-0 z-[2] flex h-[50vh] items-end">
-        {[...Array(10)].map((_, i) => (
-          <motion.div key={i} initial={{ height: '100%' }} animate={{ height: '100%' }}
-            exit={{ height: 0 }} transition={{ duration: 0.5, delay: 0.4 + 0.05 * i, ease: [0.455, 0.03, 0.515, 0.955] }}
-            className="h-full w-[10vw]" style={{ backgroundColor: 'var(--primary-blue)' }} />
-        ))}
-      </motion.div>
-    </motion.div>
-  )
-}
 
 /* ─── Prototype Form ─── */
 /* The two-step /api/prototype flow, kept quiet: no free/no-commitment framing. */
@@ -244,10 +201,9 @@ export default function HomeV6() {
   // Preloader timeout + unlock scroll after hero animations
   useEffect(() => {
     window.scrollTo(0, 0)
-    // Hide preloader after 2.8s
-    const preloaderTimer = setTimeout(() => setShowPreloader(false), 2800)
-    // Start Lenis after hero animations finish (~2.8s preloader + 3.5s hero anims)
-    const scrollTimer = setTimeout(() => lenisRef.current?.start(), 6300)
+    const preloaderTimer = setTimeout(() => setShowPreloader(false), PRELOADER_HOLD_MS)
+    // Start Lenis after hero animations finish (3.5s after the curtain starts to open)
+    const scrollTimer = setTimeout(() => lenisRef.current?.start(), PRELOADER_HOLD_MS + 3500)
     return () => {
       clearTimeout(preloaderTimer)
       clearTimeout(scrollTimer)

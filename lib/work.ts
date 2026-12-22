@@ -39,6 +39,24 @@ export const caseStudies: CaseStudy[] = [
       'A compact one-page site: strategy, copy, design, and development, laid out to minimise scrolling and put financial credibility first for founders and boards.',
   },
   {
+    name: 'Zi Mutize',
+    role: 'Founder, Vanai Consulting',
+    niche: 'strategic communications for frontline employees',
+    url: 'https://vanaiconsulting.com',
+    image: '/WorkScreenshots/vanai-consulting.webp',
+    summary:
+      'A one-page site for a strategic communications practice focused on frontline employees. We handled branding, strategy, design, development, and the logo animation.',
+  },
+  {
+    name: 'Jonathan A. Fialkow, MD',
+    role: 'Founder & Managing Partner, Fialkow Healthspan Partners',
+    niche: 'executive advisory for healthcare innovation',
+    url: 'https://www.fialkowhp.com',
+    image: '/WorkScreenshots/fialkow-healthspan-partners.webp',
+    summary:
+      'A one-page site for an executive advisory practice in healthcare innovation. We handled branding, strategy, design, and development.',
+  },
+  {
     name: 'Marcella Schoner',
     role: 'Founder, Boutique HR',
     niche: 'HR consulting',
