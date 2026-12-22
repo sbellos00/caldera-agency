@@ -1,3 +1,5 @@
+import { caseStudies } from '@/lib/work'
+
 // Screen recordings and hero stills of the case-study sites, used on the
 // /landing pages. Keyed by the case study's `name` in lib/work.
 //
@@ -28,16 +30,9 @@ export const caseMedia: Record<string, CaseMedia> = {
   'Tim Scott': media('true-north-supply-chain'),
 }
 
-// Vanai Consulting is shown on the /landing pages only; it is not in the
-// shared case-study list yet, so it does not appear on / or /work.
-// {{STEF: role and summary are placeholders, and there is no live domain to
-// show yet (the site is on a Vercel preview address). Edit as needed.}}
-export const vanaiCase = {
-  name: 'Zi Mutize',
-  role: 'Founder, Vanai Consulting',
-  niche: 'strategic communications and storytelling for frontline employees',
-  url: undefined as string | undefined,
-  summary:
-    'A website for a strategic communications practice focused on frontline employees: branding, strategy, design, development, and the logo animation that opens the site.',
-  ...media('vanai-consulting'),
-}
+// Vanai Consulting's recording predates the live site's current hero, so it is
+// kept out of `caseMedia`: /landing/work shows the up-to-date screenshot from
+// lib/work instead, while /landing still uses the recording.
+// {{STEF: once there is a new recording, move this into `caseMedia`.}}
+const vanai = caseStudies.find((c) => c.name === 'Zi Mutize')!
+export const vanaiCase = { ...vanai, ...media('vanai-consulting') }

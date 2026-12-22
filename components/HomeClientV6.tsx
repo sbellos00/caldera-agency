@@ -30,8 +30,8 @@ function Preloader() {
         <motion.h1
           className="caldera-logo text-5xl sm:text-6xl md:text-7xl font-medium tracking-tight text-white"
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1, transition: { duration: 4 } }}
-          exit={{ opacity: 0, transition: { duration: 0.6 } }}
+          animate={{ opacity: 1, transition: { duration: 2 } }}
+          exit={{ opacity: 0, transition: { duration: 0.3 } }}
         >
           {words.map((word, i) => (
             <motion.span
@@ -39,7 +39,7 @@ function Preloader() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 1, delay: 0.2 * i }}
+              transition={{ duration: 0.5, delay: 0.1 * i }}
               className="mr-2 inline-block md:mr-3"
             >{word}</motion.span>
           ))}
@@ -49,7 +49,7 @@ function Preloader() {
       <motion.div className="pointer-events-none fixed left-0 top-0 z-[2] flex h-[50vh]">
         {[...Array(10)].map((_, i) => (
           <motion.div key={i} initial={{ height: '100%' }} animate={{ height: '100%' }}
-            exit={{ height: 0 }} transition={{ duration: 0.5, delay: 0.4 + 0.05 * i, ease: [0.455, 0.03, 0.515, 0.955] }}
+            exit={{ height: 0 }} transition={{ duration: 0.25, delay: 0.2 + 0.025 * i, ease: [0.455, 0.03, 0.515, 0.955] }}
             className="h-full w-[10vw]" style={{ backgroundColor: 'var(--primary-blue)' }} />
         ))}
       </motion.div>
@@ -57,7 +57,7 @@ function Preloader() {
       <motion.div className="pointer-events-none fixed bottom-0 left-0 z-[2] flex h-[50vh] items-end">
         {[...Array(10)].map((_, i) => (
           <motion.div key={i} initial={{ height: '100%' }} animate={{ height: '100%' }}
-            exit={{ height: 0 }} transition={{ duration: 0.5, delay: 0.4 + 0.05 * i, ease: [0.455, 0.03, 0.515, 0.955] }}
+            exit={{ height: 0 }} transition={{ duration: 0.25, delay: 0.2 + 0.025 * i, ease: [0.455, 0.03, 0.515, 0.955] }}
             className="h-full w-[10vw]" style={{ backgroundColor: 'var(--primary-blue)' }} />
         ))}
       </motion.div>
@@ -244,10 +244,10 @@ export default function HomeV6() {
   // Preloader timeout + unlock scroll after hero animations
   useEffect(() => {
     window.scrollTo(0, 0)
-    // Hide preloader after 2.8s
-    const preloaderTimer = setTimeout(() => setShowPreloader(false), 2800)
-    // Start Lenis after hero animations finish (~2.8s preloader + 3.5s hero anims)
-    const scrollTimer = setTimeout(() => lenisRef.current?.start(), 6300)
+    // Hide preloader after 1.4s
+    const preloaderTimer = setTimeout(() => setShowPreloader(false), 1400)
+    // Start Lenis after hero animations finish (~1.4s preloader + 3.5s hero anims)
+    const scrollTimer = setTimeout(() => lenisRef.current?.start(), 4900)
     return () => {
       clearTimeout(preloaderTimer)
       clearTimeout(scrollTimer)

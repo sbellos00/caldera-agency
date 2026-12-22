@@ -24,8 +24,7 @@ function hostLabel(url?: string) {
 
 // Duplicate of WorkClient for the /landing funnel. Links point to the main site
 // (logo -> /, contact -> /contact, menu + footer -> main pages). Variations to come.
-// The public case studies. Vanai Consulting is left out of the grid (no live
-// site yet) but still appears in the closing lead-magnet section.
+// The public case studies, same list as /work.
 const landingCases = caseStudies.filter((c) => !c.hidden)
 
 export default function LandingWorkClient() {
